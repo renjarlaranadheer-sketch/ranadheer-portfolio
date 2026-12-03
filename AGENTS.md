@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Portfolio content lives in src/data/portfolio.ts; sections in src/routes/index.tsx read from it — so content edits never touch layout.
+- Scroll reveal: `.reveal` hides only after JS adds `reveal-ready` to <html> — so content stays visible without JS.
