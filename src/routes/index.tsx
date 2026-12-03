@@ -148,7 +148,7 @@ function Index() {
               I'm a Computer Science graduate who enjoys solving business problems with data. I clean and prepare messy datasets, explore them to find what really drives the numbers, and turn the results into dashboards people can act on. Through internship work, Forage job simulations and personal projects, I've practised SQL, Python, Excel, Power BI and Tableau end to end. I'm now looking for an entry-level Data Analyst or Business Intelligence role where I can keep learning and add value quickly.
             </p>
             <ul className="space-y-4 text-sm">
-              <li><a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-primary"><Github className="h-4 w-4 text-primary" />github.com/{profile.githubHandle}</a></li>
+              <li><a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-primary"><Github className="h-4 w-4 text-primary" />github.com/{profile.githubHandle}</a></li>
               <li className="flex items-center gap-3"><GraduationCap className="h-4 w-4 text-primary-glow" />B.Tech Computer Science, 2024</li>
               <li className="flex items-center gap-3"><BriefcaseBusiness className="h-4 w-4 text-primary-glow" />Fresher · Internship experience</li>
             </ul>
@@ -292,7 +292,7 @@ function Index() {
                 { icon: Linkedin, label: "LinkedIn", value: "renjarlaranadheer", href: profile.linkedin },
                 { icon: Github, label: "GitHub", value: profile.githubHandle, href: profile.github },
               ].map(({ icon: Icon, label, value, href }) => (
-                <a key={label} href={href} target={label === "LinkedIn" || label === "GitHub" ? "_blank" : undefined} rel="noopener noreferrer"
+                <a key={label} href={href} target={label === "LinkedIn" || label === "GitHub" ? "_blank" : undefined} rel="noreferrer"
                   aria-label={`${label}: ${value}`}
                   className="group min-w-0 rounded-2xl bg-background/15 p-5 backdrop-blur-sm transition-colors hover:bg-background/25">
                   <div className="flex items-center justify-between"><Icon className="h-5 w-5" /><ArrowUpRight className="h-4 w-4 opacity-60 group-hover:opacity-100" /></div>
@@ -310,8 +310,8 @@ function Index() {
           <p>© {year} {profile.name} · {profile.role}</p>
           <div className="flex gap-6">
             <a href={`mailto:${profile.email}`} className="hover:text-foreground">Email</a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">LinkedIn</a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub</a>
             <a href="#top" className="hover:text-foreground">Back to top ↑</a>
           </div>
         </div>

@@ -4,7 +4,7 @@ export const profile = {
   role: "Data Analyst | Business Intelligence",
   email: "renjarlaranadheer@gmail.com",
   phone: "+91 9346148709",
-  linkedin: "https://www.linkedin.com/in/renjarlaranadheer",
+  linkedin: "https://www.linkedin.com/in/renjarlaranadheer/",
   github: "https://github.com/renjarlaranadheer-sketch",
   githubHandle: "renjarlaranadheer-sketch",
 };
