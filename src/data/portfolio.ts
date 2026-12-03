@@ -5,7 +5,8 @@ export const profile = {
   email: "renjarlaranadheer@gmail.com",
   phone: "+91 9346148709",
   linkedin: "https://www.linkedin.com/in/renjarlaranadheer/",
-  location: "Open to roles in India & Dubai / UAE",
+  github: "https://github.com/renjarlaranadheer-sketch",
+  githubHandle: "renjarlaranadheer-sketch",
 };
 
 export const skillGroups = [
@@ -36,9 +37,15 @@ export type Project = {
   id: string;
   title: string;
   tag: string;
+  context: string;
   tools: string[];
   summary: string;
-  steps: { label: string; text: string }[];
+  challenge: string;
+  data: string;
+  decisions: string[];
+  results: string[];
+  note?: string;
+  learned: string;
 };
 
 export const projects: Project[] = [
@@ -46,41 +53,66 @@ export const projects: Project[] = [
     id: "ecommerce",
     title: "E-Commerce Sales Analytics",
     tag: "SQL · Python · Power BI",
+    context: "Independent project",
     tools: ["SQL", "Python", "Power BI"],
-    summary: "Analysed 10,000+ e-commerce transactions to uncover revenue trends, purchasing patterns, top products and peak sales periods.",
-    steps: [
-      { label: "Business question", text: "Which products, regions and time periods drive revenue, and how do customers buy?" },
-      { label: "Dataset & scope", text: "10,000+ e-commerce transactions." },
-      { label: "Analysis", text: "Used SQL and Python to identify revenue trends and customer purchasing patterns." },
-      { label: "Dashboard", text: "Built an interactive Power BI dashboard covering sales KPIs, regional performance and product profitability." },
-      { label: "Key findings", text: "Surfaced top-performing products and peak sales periods to help businesses plan." },
+    summary: "Turned 10,000+ raw transactions into a Power BI dashboard that shows where revenue comes from and when it peaks.",
+    challenge: "Raw transaction records don't answer business questions on their own. The goal was to show which products, regions and time periods drive revenue, and how customers buy.",
+    data: "10,000+ e-commerce transactions.",
+    decisions: [
+      "Used SQL to aggregate and query transactions for revenue trends and regional breakdowns.",
+      "Used Python to explore customer purchasing patterns beyond simple totals.",
+      "Chose Power BI for an interactive dashboard so viewers can filter by region and product instead of reading static tables.",
+      "Organised the dashboard around three views: sales KPIs, regional performance and product profitability.",
     ],
+    results: [
+      "An interactive Power BI dashboard covering sales KPIs, regional performance and product profitability.",
+      "Identified top-performing products and peak sales periods.",
+      "Insights a business could use to plan stock and promotions around its best products and busiest periods.",
+    ],
+    learned: "Doing the full workflow myself, from SQL queries to Python analysis to a finished dashboard, and keeping the findings tied to a business question.",
   },
   {
     id: "churn",
     title: "Customer Segmentation & Churn Analysis",
-    tag: "Python · Pandas · Saiket Systems",
+    tag: "Python · Pandas",
+    context: "Saiket Systems internship · Aug–Sep 2025",
     tools: ["Python", "Pandas"],
-    summary: "Explored a telecom customer dataset to understand what drives churn and which customer segments are most at risk.",
-    steps: [
-      { label: "Business question", text: "Which customers are most likely to churn, and why?" },
-      { label: "Data preparation", text: "Handled missing values and standardized feature formats on a telecom customer dataset." },
-      { label: "Exploration", text: "EDA on churn-related factors including tenure, contract type and monthly charges." },
-      { label: "Visualization", text: "Segmented customers with pie charts and clustered bar charts to highlight high-risk groups." },
-      { label: "Outcome", text: "Retention insights for targeted engagement. Projected impact of 12–18% is an estimate, not independently validated." },
+    summary: "Found the customer traits linked to churn in a telecom dataset and showed which segments are most at risk of leaving.",
+    challenge: "Telecom companies lose revenue when customers leave. The task was to find which customers are most likely to churn and why, starting from a dataset with missing values and inconsistent formats.",
+    data: "Telecom customer dataset including tenure, contract type and monthly charges.",
+    decisions: [
+      "Cleaned the data first: handled missing values and standardized feature formats so the analysis wouldn't be skewed.",
+      "Focused the analysis on tenure, contract type and monthly charges as likely churn drivers.",
+      "Used pie charts for segment share and clustered bar charts to compare churn across groups, so high-risk segments stand out at a glance.",
     ],
+    results: [
+      "Identified tenure, contract type and monthly charges as key churn drivers.",
+      "Visual segmentation that highlights high-risk churn groups.",
+      "Retention insights to support targeted customer engagement.",
+    ],
+    note: "The resume states a projected 12–18% churn reduction. This is an estimate, not a measured or independently validated result.",
+    learned: "Careful data preparation shapes everything after it, and simple, clear charts make findings easy for non-technical teams to act on.",
   },
   {
     id: "safety",
     title: "Online Child Predator & Cyber Harassment Identification",
-    tag: "Academic project",
-    tools: ["Text analysis", "Python"],
-    summary: "Designed an automated concept to identify predatory or harassing behaviour targeting children in social-media environments.",
-    steps: [
-      { label: "Problem", text: "Moderation is often reactive; the goal was to move toward proactive identification of harmful behaviour." },
-      { label: "Approach", text: "Analysed user-generated text — chats, comments and posts — from social platforms and online forums." },
-      { label: "Learning", text: "Responsible handling of sensitive text data and framing detection as a support tool for human moderators." },
+    tag: "Text analysis",
+    context: "Academic project",
+    tools: ["Text analysis", "Social media data"],
+    summary: "Designed an automated concept to flag predatory or harassing behaviour aimed at children on social media.",
+    challenge: "Moderation on social platforms is often reactive: harm is dealt with after it is reported. The project explored moving toward proactive identification of predatory or harassing behaviour targeting children.",
+    data: "User-generated text such as chats, comments and posts from social platforms (Facebook, Instagram, Twitter) and online forums.",
+    decisions: [
+      "Framed the system as automated detection to support proactive moderation rather than replace human judgement.",
+      "Worked with user-generated text, since chats, comments and posts are where harmful behaviour shows up.",
+      "Kept the work at concept and academic level, handling sensitive content responsibly.",
     ],
+    results: [
+      "A designed system concept for automated detection of predatory or harassing behaviour.",
+      "An analysis approach for text from several social platforms and forums.",
+    ],
+    note: "Academic project. Not deployed, and no accuracy or real-world outcomes are claimed.",
+    learned: "How to approach a sensitive, high-stakes problem with data while thinking about ethics and privacy from the start.",
   },
 ];
 

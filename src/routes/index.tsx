@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  ArrowRight, ArrowUpRight, Award, BarChart3, BriefcaseBusiness, ChevronDown, Database, Download,
-  GraduationCap, Linkedin, Mail, MapPin, Menu, Phone, Sparkles, X,
+  ArrowRight, ArrowUpRight, Award, BarChart3, BriefcaseBusiness, Database, Download,
+  Github, GraduationCap, Linkedin, Mail, Target, Lightbulb, CheckCircle2, Info, Menu, Phone, Sparkles, X,
 } from "lucide-react";
 import resume from "@/assets/resume.pdf.asset.json";
 import { profile, skillGroups, experience, projects, certifications, simulations, education } from "@/data/portfolio";
@@ -44,7 +44,7 @@ function Section({ id, num, title, children }: { id: string; num: string; title:
     <section id={id} className="scroll-mt-24 border-t border-border py-24">
       <div className="reveal mb-12 flex items-baseline gap-4">
         <span className="font-display text-sm font-bold text-primary-glow">{num}</span>
-        <h2 className="text-3xl font-extrabold tracking-tight text-foreground md:text-5xl">{title}</h2>
+        <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-5xl">{title}</h2>
       </div>
       {children}
     </section>
@@ -58,14 +58,14 @@ function Chip({ children }: { children: ReactNode }) {
 function Index() {
   useReveal();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>("ecommerce");
+  const [active, setActive] = useState("ecommerce");
   const year = 2026;
 
   return (
     <div id="top" className="min-h-screen bg-background font-sans text-foreground antialiased">
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#top" className="font-display text-lg font-extrabold tracking-tight" aria-label="Back to top">
+          <a href="#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">
             RR<span className="text-primary-glow">.</span>
           </a>
           <nav className="hidden gap-7 lg:flex" aria-label="Main">
@@ -99,7 +99,7 @@ function Index() {
               <span className="h-2 w-2 rounded-full bg-primary-glow" /> Available for Data Analyst / BI roles
             </span>
             <p className="mt-8 font-display text-lg font-semibold text-primary-glow">{profile.name} — {profile.role}</p>
-            <h1 className="mt-3 text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">
+            <h1 className="mt-3 text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">
               Turning data into clear, <span className="bg-gradient-primary bg-clip-text text-transparent">actionable</span> business insights.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
@@ -131,7 +131,7 @@ function Index() {
             <div className="mt-6 grid grid-cols-3 gap-3 text-center">
               {[["3", "Projects"], ["3", "Certifications"], ["2", "Job simulations"]].map(([n, l]) => (
                 <div key={l} className="rounded-xl bg-secondary p-3">
-                  <p className="font-display text-2xl font-extrabold">{n}</p>
+                  <p className="font-display text-2xl font-semibold">{n}</p>
                   <p className="text-xs text-muted-foreground">{l}</p>
                 </div>
               ))}
@@ -148,7 +148,7 @@ function Index() {
               I'm a Computer Science graduate who enjoys solving business problems with data. I clean and prepare messy datasets, explore them to find what really drives the numbers, and turn the results into dashboards people can act on. Through internship work, Forage job simulations and personal projects, I've practised SQL, Python, Excel, Power BI and Tableau end to end. I'm now looking for an entry-level Data Analyst or Business Intelligence role where I can keep learning and add value quickly.
             </p>
             <ul className="space-y-4 text-sm">
-              <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-primary-glow" />{profile.location}</li>
+              <li><a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-primary"><Github className="h-4 w-4 text-primary" />github.com/{profile.githubHandle}</a></li>
               <li className="flex items-center gap-3"><GraduationCap className="h-4 w-4 text-primary-glow" />B.Tech Computer Science, 2024</li>
               <li className="flex items-center gap-3"><BriefcaseBusiness className="h-4 w-4 text-primary-glow" />Fresher · Internship experience</li>
             </ul>
@@ -186,42 +186,57 @@ function Index() {
         </Section>
 
         <Section id="projects" num="04" title="Featured projects">
-          <div className="space-y-5">
-            {projects.map((p, idx) => {
-              const isOpen = active === p.id;
-              return (
-                <article key={p.id} className="reveal overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-accent">
-                  <button
-                    className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-6 p-7 text-left md:p-9"
-                    aria-expanded={isOpen}
-                    onClick={() => setActive(isOpen ? null : p.id)}
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm text-primary-glow">0{idx + 1} · {p.tag}</p>
-                      <h3 className="mt-2 text-2xl font-bold md:text-3xl">{p.title}</h3>
-                      <p className="mt-3 max-w-2xl text-muted-foreground">{p.summary}</p>
-                    </div>
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-border">
-                      <ChevronDown className={`h-5 w-5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="border-t border-border px-7 pb-9 pt-7 md:px-9">
-                      <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Case study</p>
-                      <ol className="grid gap-4 md:grid-cols-2">
-                        {p.steps.map((s, i) => (
-                          <li key={s.label} className="rounded-2xl bg-secondary p-5">
-                            <p className="text-sm font-semibold text-primary-glow">{String(i + 1).padStart(2, "0")} — {s.label}</p>
-                            <p className="mt-2 text-sm text-foreground/90">{s.text}</p>
-                          </li>
-                        ))}
-                      </ol>
-                      <div className="mt-5 flex flex-wrap gap-2">{p.tools.map((t) => <Chip key={t}>{t}</Chip>)}</div>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
+          <div className="reveal grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+            <div role="tablist" aria-label="Projects" className="flex gap-3 overflow-x-auto pb-2 lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible">
+              {projects.map((p, idx) => (
+                <button key={p.id} role="tab" aria-selected={active === p.id} onClick={() => setActive(p.id)}
+                  className={`min-w-[240px] rounded-2xl border p-5 text-left transition-colors lg:min-w-0 ${active === p.id ? "border-primary bg-primary text-primary-foreground shadow-glow" : "border-border bg-card hover:border-primary"}`}>
+                  <p className={`text-xs ${active === p.id ? "opacity-80" : "text-muted-foreground"}`}>0{idx + 1} · {p.context}</p>
+                  <p className="mt-2 font-display text-lg font-semibold leading-snug">{p.title}</p>
+                </button>
+              ))}
+            </div>
+            {projects.filter((p) => p.id === active).map((p) => (
+              <article key={p.id} role="tabpanel" className="rounded-3xl border border-border bg-card p-7 md:p-10">
+                <p className="text-sm font-medium text-primary">{p.tag}</p>
+                <h3 className="mt-2 text-3xl font-semibold md:text-4xl">{p.title}</h3>
+                <p className="mt-4 text-lg text-muted-foreground">{p.summary}</p>
+                <div className="mt-6 flex flex-wrap gap-2">{p.tools.map((t) => <Chip key={t}>{t}</Chip>)}</div>
+
+                <div className="mt-10 grid gap-6 md:grid-cols-2">
+                  <div className="rounded-2xl bg-secondary p-6">
+                    <p className="flex items-center gap-2 text-sm font-semibold"><Target className="h-4 w-4 text-primary" /> The challenge</p>
+                    <p className="mt-3 text-sm leading-relaxed text-foreground/85">{p.challenge}</p>
+                  </div>
+                  <div className="rounded-2xl bg-secondary p-6">
+                    <p className="flex items-center gap-2 text-sm font-semibold"><Database className="h-4 w-4 text-primary" /> Data & scope</p>
+                    <p className="mt-3 text-sm leading-relaxed text-foreground/85">{p.data}</p>
+                  </div>
+                </div>
+
+                <h4 className="mt-10 text-xl font-semibold">Key decisions</h4>
+                <ol className="mt-4 space-y-3">
+                  {p.decisions.map((d, i) => (
+                    <li key={d} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
+                      <span className="font-display text-lg font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="text-foreground/85">{d}</span>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="mt-10 rounded-2xl border border-primary/30 bg-primary/5 p-6">
+                  <h4 className="text-xl font-semibold">Results</h4>
+                  <ul className="mt-4 space-y-3">
+                    {p.results.map((r) => (
+                      <li key={r} className="flex gap-3 text-foreground/85"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{r}</li>
+                    ))}
+                  </ul>
+                  {p.note && <p className="mt-5 flex gap-2 text-xs text-muted-foreground"><Info className="h-4 w-4 shrink-0" />{p.note}</p>}
+                </div>
+
+                <p className="mt-8 flex gap-3 text-foreground/85"><Lightbulb className="h-5 w-5 shrink-0 text-primary" /><span><strong className="font-semibold">What I learned: </strong>{p.learned}</span></p>
+              </article>
+            ))}
           </div>
         </Section>
 
@@ -270,13 +285,14 @@ function Index() {
             <p className="max-w-2xl text-2xl font-semibold leading-snug md:text-3xl">
               Hiring for a Data Analyst or BI role? I'd love to talk about how I can help your team make better decisions with data.
             </p>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
                 { icon: Phone, label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
                 { icon: Linkedin, label: "LinkedIn", value: "renjarlaranadheer", href: profile.linkedin },
+                { icon: Github, label: "GitHub", value: profile.githubHandle, href: profile.github },
               ].map(({ icon: Icon, label, value, href }) => (
-                <a key={label} href={href} target={label === "LinkedIn" ? "_blank" : undefined} rel="noreferrer"
+                <a key={label} href={href} target={label === "LinkedIn" || label === "GitHub" ? "_blank" : undefined} rel="noreferrer"
                   aria-label={`${label}: ${value}`}
                   className="group min-w-0 rounded-2xl bg-background/15 p-5 backdrop-blur-sm transition-colors hover:bg-background/25">
                   <div className="flex items-center justify-between"><Icon className="h-5 w-5" /><ArrowUpRight className="h-4 w-4 opacity-60 group-hover:opacity-100" /></div>
@@ -285,7 +301,6 @@ function Index() {
                 </a>
               ))}
             </div>
-            <p className="mt-8 flex items-center gap-2 text-sm opacity-90"><MapPin className="h-4 w-4" />{profile.location}</p>
           </div>
         </Section>
       </main>
@@ -296,6 +311,7 @@ function Index() {
           <div className="flex gap-6">
             <a href={`mailto:${profile.email}`} className="hover:text-foreground">Email</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub</a>
             <a href="#top" className="hover:text-foreground">Back to top ↑</a>
           </div>
         </div>
