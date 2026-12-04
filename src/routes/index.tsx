@@ -1,10 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Copy, Check } from "lucide-react";
 import {
   ArrowRight, ArrowUpRight, Award, BarChart3, BriefcaseBusiness, Database, Download,
   Github, GraduationCap, Linkedin, Mail, Target, Lightbulb, CheckCircle2, Info, Menu, Phone, Sparkles, X,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import portrait from "@/assets/portrait.webp.asset.json";
+import portfolioPdf from "@/assets/portfolio.pdf.asset.json";
 import resume from "@/assets/resume.pdf.asset.json";
 import { profile, skillGroups, experience, projects, certifications, simulations, education } from "@/data/portfolio";
 
@@ -27,25 +30,12 @@ const nav = [
   ["Credentials", "credentials"], ["Education", "education"], ["Contact", "contact"],
 ] as const;
 
-function useReveal() {
-  useEffect(() => {
-    document.documentElement.classList.add("reveal-ready");
-    const els = document.querySelectorAll("main .reveal");
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
-      { threshold: 0.05, rootMargin: "0px 0px -40px 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
-
 function Section({ id, num, title, children }: { id: string; num: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-border py-24">
-      <div className="reveal mb-12 flex items-baseline gap-4">
+    <section id={id} className="portfolio-section">
+      <div className="section-heading">
         <span className="font-display text-sm font-bold text-primary">{num}</span>
-        <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-5xl">{title}</h2>
+        <h2 className="text-foreground">{title}</h2>
       </div>
       {children}
     </section>
@@ -57,7 +47,6 @@ function Chip({ children }: { children: ReactNode }) {
 }
 
 function Index() {
-  useReveal();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("ecommerce");
   const year = 2026;
@@ -71,7 +60,7 @@ function Index() {
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#top" className="font-display text-lg font-semibold tracking-tight" aria-label="Back to top">
-            RR<span className="text-primary">.</span>
+            Ranadheer<span className="text-primary">.</span>
           </a>
           <nav className="hidden gap-7 lg:flex" aria-label="Main">
             {nav.map(([l, id]) => (
@@ -81,9 +70,9 @@ function Index() {
           <a href={`mailto:${profile.email}`} className="hidden rounded-md bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground lg:inline-flex">
             Hire me
           </a>
-          <button className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
-          </button>
+          </Button>
         </div>
         {open && (
           <nav className="flex flex-col gap-1 border-t border-border px-6 py-4 lg:hidden" aria-label="Mobile">
@@ -95,54 +84,32 @@ function Index() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6">
-        {/* Hero */}
-        <section className="relative grid min-h-[88vh] items-center gap-12 py-20 lg:grid-cols-[1.3fr_1fr]">
-          <div className="pointer-events-none absolute inset-0 -z-10 grid-bg opacity-25 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-                    <div className="reveal">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-1.5 text-xs font-medium text-muted-foreground">
-              <span className="h-2 w-2 rounded-full bg-primary-glow" /> Available for Data Analyst / BI roles
-            </span>
-            <p className="mt-8 font-display text-lg font-semibold text-primary">{profile.name} — {profile.role}</p>
-            <h1 className="mt-3 text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
-              Turning data into clear, <span className="text-primary">actionable</span> business insights.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              Computer Science graduate with hands-on project experience in data analysis, visualization and business intelligence using SQL, Python, Excel, Power BI and Tableau.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a href="#projects" className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5">
-                View Projects <ArrowRight className="h-4 w-4" />
-              </a>
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-6 py-3 font-semibold transition-colors hover:border-accent hover:text-foreground">
-                Contact Me
-              </a>
-              <a href={resume.url} download className="inline-flex items-center gap-2 rounded-md px-4 py-3 font-medium text-muted-foreground hover:text-foreground">
-                <Download className="h-4 w-4" /> Download Resume
-              </a>
+        <section className="portfolio-hero" aria-labelledby="portfolio-name">
+          <div className="hero-intro"><div>
+          <p className="hero-kicker">Available for entry-level Data Analyst / BI roles</p>
+          <h1 id="portfolio-name" className="hero-name mt-6">Ranadheer<br /><span className="text-primary">Renjarla.</span></h1>
+          </div><div className="hero-photo"><img src={portrait.url} alt="Ranadheer Renjarla in a navy suit" fetchPriority="high" width="900" height="900" /><span className="photo-caption">Data Analyst · Business Intelligence</span></div></div>
+          <div className="hero-bottom">
+            <div>
+              <p className="hero-role">Data Analyst.<br />Business-minded problem solver.</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button asChild variant="editorial" size="lg"><a href="#projects">Explore my work <ArrowUpRight /></a></Button>
+                <Button asChild variant="outline" size="lg"><a href="#contact">Let's connect</a></Button>
+              </div>
+            </div>
+            <div>
+              <p className="text-base leading-relaxed text-muted-foreground">Turning data into clear, actionable business insights. Computer Science graduate with hands-on experience in SQL, Python, Excel, Power BI and Tableau.</p>
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
+                <Button asChild variant="link" className="px-0"><a href={resume.url} download="Ranadheer_Renjarla_Resume.pdf"><Download /> Resume</a></Button>
+                <Button asChild variant="link" className="px-0"><a href={portfolioPdf.url} download="Ranadheer_Renjarla_Portfolio.pdf"><Download /> Portfolio PDF</a></Button>
+                <Button asChild variant="link" className="px-0"><a href={profile.github} target="_blank" rel="noopener noreferrer"><Github /> GitHub <ArrowUpRight /></a></Button>
+              </div>
             </div>
           </div>
-
-          <div className="reveal rounded-xl border border-border bg-card p-6 shadow-glow">
-            <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-muted-foreground">Analyst toolkit</p>
-              <BarChart3 className="h-5 w-5 text-primary" />
-            </div>
-            <div className="mt-6 flex h-40 items-end gap-3" aria-hidden>
-              {[45, 70, 55, 90, 65, 100, 80].map((h, i) => (
-                <div key={i} className="flex-1 rounded-t-lg bg-gradient-primary" style={{ height: `${h}%`, opacity: 0.45 + i * 0.08 }} />
-              ))}
-            </div>
-            <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-              {[["3", "Projects"], ["3", "Certifications"], ["2", "Job simulations"]].map(([n, l]) => (
-                <div key={l} className="rounded-xl bg-secondary p-3">
-                  <p className="font-display text-2xl font-semibold">{n}</p>
-                  <p className="text-xs text-muted-foreground">{l}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {["SQL", "Python", "Excel", "Power BI", "Tableau"].map((t) => <Chip key={t}>{t}</Chip>)}
-            </div>
+          <div className="hero-index">
+            <div><strong>{projects.length.toString().padStart(2, '0')}</strong><span>Project case studies</span></div>
+            <div><strong>{certifications.length.toString().padStart(2, '0')}</strong><span>Certifications</span></div>
+            <div><strong>{simulations.length.toString().padStart(2, '0')}</strong><span>Job simulations</span></div>
           </div>
         </section>
 
@@ -152,7 +119,7 @@ function Index() {
               I'm a Computer Science graduate who enjoys solving business problems with data. I clean and prepare messy datasets, explore them to find what really drives the numbers, and turn the results into dashboards people can act on. Through internship work, Forage job simulations and personal projects, I've practised SQL, Python, Excel, Power BI and Tableau end to end. I'm now looking for an entry-level Data Analyst or Business Intelligence role where I can keep learning and add value quickly.
             </p>
             <ul className="space-y-4 text-sm">
-              <li><a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 hover:text-primary"><Github className="h-4 w-4 text-primary" />github.com/{profile.githubHandle}</a></li>
+              <li><a href={profile.github} target="_blank" rel="noreferrer" className="flex items-start gap-3 break-all hover:text-primary"><Github className="h-4 w-4 text-primary" />github.com/{profile.githubHandle}</a></li>
               <li className="flex items-center gap-3"><GraduationCap className="h-4 w-4 text-primary" />B.Tech Computer Science, 2024</li>
               <li className="flex items-center gap-3"><BriefcaseBusiness className="h-4 w-4 text-primary" />Fresher · Internship experience</li>
             </ul>
@@ -172,7 +139,7 @@ function Index() {
         </Section>
 
         <Section id="experience" num="03" title="Experience">
-          <article className="reveal rounded-xl border border-border bg-card p-8 md:p-10">
+          <article className="reveal border-l-2 border-primary pl-6 md:pl-8">
             <div className="flex flex-col justify-between gap-2 md:flex-row md:items-start">
               <div>
                 <h3 className="text-2xl font-bold">{experience.company}</h3>
@@ -193,26 +160,26 @@ function Index() {
           <div className="reveal grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
             <div role="tablist" aria-label="Projects" className="flex gap-3 overflow-x-auto pb-2 lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible">
               {projects.map((p, idx) => (
-                <button key={p.id} role="tab" aria-selected={active === p.id} onClick={() => setActive(p.id)}
-                  className={`min-w-[240px] rounded-lg border p-5 text-left transition-colors lg:min-w-0 ${active === p.id ? "border-primary bg-card shadow-glow border-l-4" : "border-border bg-card hover:border-primary"}`}>
+                <Button variant="project" key={p.id} role="tab" aria-selected={active === p.id} onClick={() => setActive(p.id)}
+                  className={`min-w-[240px] p-5 text-left lg:min-w-0 ${active === p.id ? "border-primary bg-secondary" : ""}`}>
                   <p className={`text-xs text-muted-foreground`}>0{idx + 1} · {p.context}</p>
                   <p className="mt-2 font-display text-lg font-semibold leading-snug">{p.title}</p>
-                </button>
+                </Button>
               ))}
             </div>
             {projects.filter((p) => p.id === active).map((p) => (
-              <article key={p.id} role="tabpanel" className="rounded-xl border border-border bg-card p-7 md:p-10">
+              <article key={p.id} role="tabpanel" className="case-detail">
                 <p className="text-sm font-medium text-primary">{p.tag}</p>
                 <h3 className="mt-2 text-3xl font-semibold md:text-4xl">{p.title}</h3>
                 <p className="mt-4 text-lg text-muted-foreground">{p.summary}</p>
                 <div className="mt-6 flex flex-wrap gap-2">{p.tools.map((t) => <Chip key={t}>{t}</Chip>)}</div>
 
                 <div className="mt-10 grid gap-6 md:grid-cols-2">
-                  <div className="rounded-lg bg-secondary p-6">
+                  <div className="border-t border-border pt-5">
                     <p className="flex items-center gap-2 text-sm font-semibold"><Target className="h-4 w-4 text-primary" /> The challenge</p>
                     <p className="mt-3 text-sm leading-relaxed text-foreground/85">{p.challenge}</p>
                   </div>
-                  <div className="rounded-lg bg-secondary p-6">
+                  <div className="border-t border-border pt-5">
                     <p className="flex items-center gap-2 text-sm font-semibold"><Database className="h-4 w-4 text-primary" /> Data & scope</p>
                     <p className="mt-3 text-sm leading-relaxed text-foreground/85">{p.data}</p>
                   </div>
@@ -228,7 +195,7 @@ function Index() {
                   ))}
                 </ol>
 
-                <div className="mt-10 rounded-lg border border-primary/30 bg-primary/5 p-6">
+                <div className="mt-10 border-l-2 border-primary bg-secondary p-6">
                   <h4 className="text-xl font-semibold">Results</h4>
                   <ul className="mt-4 space-y-3">
                     {p.results.map((r) => (
@@ -285,7 +252,7 @@ function Index() {
         </Section>
 
         <Section id="contact" num="07" title="Let's work together">
-          <div className="reveal relative overflow-hidden rounded-xl bg-primary p-10 text-primary-foreground md:p-14">
+          <div className="contact-band">
             <p className="max-w-2xl text-2xl font-semibold leading-snug md:text-3xl">
               Hiring for a Data Analyst or BI role? I'd love to talk about how I can help your team make better decisions with data.
             </p>
@@ -298,16 +265,16 @@ function Index() {
               ].map(({ icon: Icon, label, value, href }) => (
                 <a key={label} href={href} target={label === "LinkedIn" || label === "GitHub" ? "_blank" : undefined} rel="noreferrer"
                   aria-label={`${label}: ${value}`}
-                  className="group min-w-0 rounded-lg bg-background/15 p-5 backdrop-blur-sm transition-colors hover:bg-background/25">
+                  className="contact-link group hover:text-primary">
                   <div className="flex items-center justify-between"><Icon className="h-5 w-5" /><ArrowUpRight className="h-4 w-4 opacity-60 group-hover:opacity-100" /></div>
                   <p className="mt-4 text-xs uppercase tracking-widest opacity-80">{label}</p>
-                  <p className="mt-1 truncate font-semibold">{value}</p>
+                  <p className="mt-1 font-semibold">{value}</p>
                 </a>
               ))}
             </div>
-            <button onClick={copyEmail} className="mt-6 inline-flex items-center gap-2 rounded-md bg-background/15 px-4 py-2 text-sm font-medium hover:bg-background/25">
+            <Button variant="outline" onClick={copyEmail} className="mt-6 h-auto whitespace-normal py-3 text-left">
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? "Email copied" : `Copy email: ${profile.email}`}
-            </button>
+            </Button>
           </div>
         </Section>
       </main>
@@ -315,7 +282,7 @@ function Index() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground md:flex-row">
           <p>© {year} {profile.name} · {profile.role}</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             <a href={`mailto:${profile.email}`} className="hover:text-foreground">Email</a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
             <a href={profile.github} target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub</a>

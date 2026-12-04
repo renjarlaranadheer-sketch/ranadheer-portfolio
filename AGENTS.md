@@ -30,4 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Portfolio content lives in src/data/portfolio.ts; sections in src/routes/index.tsx read from it — so content edits never touch layout.
-- Scroll reveal: `.reveal` hides only after JS adds `reveal-ready` to <html> — so content stays visible without JS.
+- Portfolio content must remain visible without scroll observers — so anchor navigation and screenshots never show blank sections.
+
+- The portfolio PDF is prebuilt from portfolio data by scripts/generate-portfolio.py and served via a same-origin asset pointer — keeping PDF libraries out of the browser.
