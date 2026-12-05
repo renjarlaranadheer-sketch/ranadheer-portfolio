@@ -6,7 +6,6 @@ import {
   Github, GraduationCap, Linkedin, Mail, Target, Lightbulb, CheckCircle2, Info, Menu, Phone, Sparkles, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import portrait from "@/assets/portrait.webp.asset.json";
 import portfolioPdf from "@/assets/portfolio.pdf.asset.json";
 import resume from "@/assets/resume.pdf.asset.json";
 import { profile, skillGroups, experience, projects, certifications, simulations, education } from "@/data/portfolio";
@@ -88,7 +87,7 @@ function Index() {
           <div className="hero-intro"><div>
           <p className="hero-kicker">Available for entry-level Data Analyst / BI roles</p>
           <h1 id="portfolio-name" className="hero-name mt-6">Ranadheer<br /><span className="text-primary">Renjarla.</span></h1>
-          </div><div className="hero-photo"><img src={portrait.url} alt="Ranadheer Renjarla in a navy suit" fetchPriority="high" width="900" height="900" /><span className="photo-caption">Data Analyst · Business Intelligence</span></div></div>
+          </div><div className="hero-photo"><img src="/images/ranadheer-Portrait.jpg.png" alt="Ranadheer Renjarla" fetchPriority="high" width="900" height="900" /><span className="photo-caption">Data Analyst · Business Intelligence</span></div></div>
           <div className="hero-bottom">
             <div>
               <p className="hero-role">Data Analyst.<br />Business-minded problem solver.</p>
